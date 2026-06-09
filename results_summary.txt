@@ -1,0 +1,30 @@
+Fake News Detection - Results Summary
+
+Dataset:
+Cleaned balanced WELFake subset: 29,995 articles
+Classes:
+0 = Fake News
+1 = Real News
+
+Traditional Model:
+TF-IDF + Logistic Regression
+Accuracy: 93.25%
+Confusion Matrix:
+[[2773  227]
+ [ 178 2821]]
+
+Modern Model:
+DistilBERT
+Accuracy: 98.02%
+Confusion Matrix:
+[[2917   83]
+ [  36 2963]]
+
+Improvement:
+DistilBERT improved accuracy by approximately 4.77 percentage points compared to TF-IDF + Logistic Regression.
+
+Project Note:
+Due to computing resource limitations, a cleaned balanced subset of approximately 30,000 WELFake articles was used for the final traditional-vs-modern comparison. Both models were trained and evaluated on the same dataset for fairness.
+
+Limitation:
+The system classifies news based on learned text patterns and does not perform live fact-checking from external sources.
