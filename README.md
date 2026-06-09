@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-This project is a Fake News Detection system developed for a Natural Language Processing course project. The system classifies news articles as Fake or Real using both a traditional machine learning approach and a modern Transformer-based NLP approach.
+This project is a Fake News Detection system developed as a Natural Language Processing course project. The system classifies news articles as Fake or Real using both a traditional machine learning approach and a modern Transformer-based NLP approach.
 
-The main goal of the project is to compare two different NLP approaches on the same task using the same cleaned dataset and evaluation metrics.
+The main goal of this project is to compare two different NLP approaches on the same task using the same cleaned dataset and evaluation metrics.
 
 ## Models Used
 
@@ -20,12 +20,24 @@ DistilBERT for Sequence Classification
 
 Dataset name: WELFake Dataset
 
-A cleaned and balanced subset of around 30,000 news articles was used for final training and evaluation. The dataset contains two labels:
+Original dataset size: 72,134 news articles  
+Real news articles: 35,028  
+Fake news articles: 37,106  
+
+The original WELFake dataset contains news title, news text, and label columns. In this project, a cleaned and balanced subset of around 30,000 news articles was created for final training and evaluation.
+
+Labels used in this project:
 
 0 = Fake News  
 1 = Real News
 
 Both models were trained and evaluated on the same cleaned dataset to make the comparison fair.
+
+Dataset source:
+
+Kaggle WELFake Dataset: https://www.kaggle.com/datasets/saurabhshahane/fake-news-classification
+
+Zenodo WELFake Dataset: https://zenodo.org/records/4561253
 
 ## Results
 
@@ -39,6 +51,12 @@ DistilBERT improved the accuracy by 4.77 percentage points compared to the tradi
 ## Important Note
 
 The trained DistilBERT model folder is not included in this repository due to GitHub file size limits.
+
+The cleaned 30k dataset file is also not included in this repository because of its large file size. It can be recreated from the original WELFake dataset using the script:
+
+```bash
+python src/create_clean_30k_dataset.py
+```
 
 To use the DistilBERT option in the Streamlit app, train the model using:
 
@@ -69,6 +87,7 @@ This system is a fake news classification project based on learned text patterns
 
 - Python
 - Pandas
+- NumPy
 - Scikit-learn
 - PyTorch
 - Hugging Face Transformers
@@ -87,7 +106,7 @@ Fake News Detection/
 ├── results_summary.txt
 │
 ├── dataset/
-│   └── WELFake_30k_clean.csv
+│   └── WELFake_30k_clean.csv        # not uploaded to GitHub due to file size
 │
 ├── models/
 │   ├── traditional_30k_fake_news_model.pkl
@@ -167,6 +186,7 @@ python -m streamlit run app.py
 - URL extraction may fail for some websites.
 - The DistilBERT model requires more computing resources.
 - The current system mainly supports English news text.
+- Large dataset and Transformer model files are not included in the GitHub repository due to file size limitations.
 
 ## Future Work
 
