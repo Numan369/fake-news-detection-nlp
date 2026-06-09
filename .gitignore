@@ -4,5 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 dataset/WELFake_Dataset.csv
+dataset/WELFake_30k_clean.csv
 
 models/distilbert_fake_news_model/
+
